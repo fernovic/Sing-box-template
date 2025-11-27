@@ -1,17 +1,30 @@
 # Sing-box Marzban Template
 
+تمپلیت آماده‌ی **Sing-box** برای استفاده در پنل **Marzban**  
+مخصوص سابسکریپشن Sing-box 
 
-## نصب Clash Template
+## نصب Sing-box Template روی سرور
 
 ```bash
-sudo mkdir -p /var/lib/marzban/templates/clash/
+sudo mkdir -p /var/lib/marzban/templates/singbox/
+```
+```
+sudo wget -N -P /var/lib/marzban/templates/singbox/ \
+https://raw.githubusercontent.com/fernovic/Sing-box-template/main/singbox/default.json
+```
 
-sudo wget -N -P /var/lib/marzban/templates/clash/ \
-https://raw.githubusercontent.com/fernovic/marzban-templates/main/default.yml
-## تنظیمات  مرزبان
+## تنظیمات .env در Marzban
+فایل .env مرزبان (مثلاً /opt/marzban/.env) را ویرایش کنید و این خطوط را اضافه/اصلاح کنید:
 
+```bash
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/marzban/templates/"
+```
+```
 SINGBOX_SUBSCRIPTION_TEMPLATE="singbox/default.json"
+```
 
-بعد از تغییرات:
+
+سپس Marzban را ریستارت کنید:
+```
 marzban restart
+```
